@@ -1,0 +1,8 @@
+{
+  "name": "Remix Ethel Luxury Hair Studio Generator",
+  "description": "Generate a sophisticated, high-end e-commerce website for luxury hair brands with immersive cinematic intro animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

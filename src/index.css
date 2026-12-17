@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-ivory: #FBF8F5;
+  --color-champagne: #F4ECE6;
+  --color-blush: #F7E8EC;
+  --color-gold: #B89352;
+  --color-gold-light: #D4B475;
+  --color-rose-deep: #8F2D49;
+  --color-espresso: #26181A;
+  --color-cocoa: #6B5356;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FBF8F5;
+    color: #26181A;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes ethelFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ethelHeroImageReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.04) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+}
+
+@keyframes ethelPageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ethelBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ethelDrawerSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ethelCrownReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ethelShimmerSweep {
+  0% {
+    opacity: 0.2;
+    transform: translate3d(-35%, 0, 0) scale(0.96);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translate3d(0%, 0, 0) scale(1.04);
+  }
+  100% {
+    opacity: 0.2;
+    transform: translate3d(35%, 0, 0) scale(0.96);
+  }
+}
+
+@keyframes ethelSilkBeam {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes ethelOrbitFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-ethel-fade-up {
+  animation: ethelFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ethel-hero-image {
+  animation: ethelHeroImageReveal 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ethel-page-enter {
+  animation: ethelPageEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ethel-backdrop {
+  animation: ethelBackdropFade 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ethel-drawer {
+  animation: ethelDrawerSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ethel-crown {
+  animation: ethelCrownReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ethel-shimmer {
+  animation: ethelShimmerSweep 3.8s ease-in-out infinite;
+}
+
+.animate-ethel-silk-beam {
+  animation: ethelSilkBeam 4.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ethel-float {
+  animation: ethelOrbitFloat 5s ease-in-out infinite;
+}
+
+.atelier-perspective {
+  perspective: 1800px;
+}
+
+.atelier-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.atelier-backface-hidden {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ethel-fade-up,
+  .animate-ethel-hero-image,
+  .animate-ethel-page-enter,
+  .animate-ethel-backdrop,
+  .animate-ethel-drawer,
+  .animate-ethel-crown,
+  .animate-ethel-shimmer,
+  .animate-ethel-silk-beam,
+  .animate-ethel-float {
+    animation: none !important;
+  }
+}
