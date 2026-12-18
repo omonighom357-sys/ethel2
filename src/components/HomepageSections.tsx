@@ -70,10 +70,9 @@ export const HomepageSections: React.FC<HomepageSectionsProps> = ({
       }
       if (finderLength !== 'All') {
         const hasMatch = p.availableLengths.some((len) => {
-          if (finderLength === '8–14"') return len >= 8 && len <= 14;
-          if (finderLength === '16–20"') return len >= 16 && len <= 20;
+          if (finderLength === '6–12"') return len >= 6 && len <= 12;
           if (finderLength === '22–26"') return len >= 22 && len <= 26;
-          if (finderLength === '28–30"') return len >= 28;
+          if (finderLength === '28–32"') return len >= 28 && len <= 32;
           return true;
         });
         if (!hasMatch) return false;
@@ -174,7 +173,7 @@ export const HomepageSections: React.FC<HomepageSectionsProps> = ({
             ))}
           </div>
 
-          <Reveal delay={140} className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Reveal delay={140} className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
             {specialtyCollections.map((col) => (
               <button
                 key={col.slug}
@@ -233,11 +232,15 @@ export const HomepageSections: React.FC<HomepageSectionsProps> = ({
                   {[
                     'All',
                     'Bone Straight',
+                    'Silky Straight',
                     'Deep Wave',
                     'Body Wave',
                     'Kinky Curly',
+                    'Burmese Curls',
                     'Bouncing Curls',
                     'Pixie Curls',
+                    'Short Cap Pixie',
+                    'Short Cap Bob',
                   ].map((tex) => (
                     <button
                       key={tex}
@@ -260,7 +263,7 @@ export const HomepageSections: React.FC<HomepageSectionsProps> = ({
                   Length
                 </label>
                 <div className="flex flex-wrap gap-1.5">
-                  {['All', '8–14"', '16–20"', '22–26"', '28–30"'].map((len) => (
+                  {['All', '6–12"', '22–26"', '28–32"'].map((len) => (
                     <button
                       key={len}
                       type="button"
@@ -288,6 +291,7 @@ export const HomepageSections: React.FC<HomepageSectionsProps> = ({
                     'HD 5x5 Closure',
                     '360 Full Lace',
                     'Ready-to-Wear Pixie',
+                    'Short Cap Wig',
                   ].map((st) => (
                     <button
                       key={st}

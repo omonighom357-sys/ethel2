@@ -160,9 +160,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
             {/* Length Selector */}
             <div className="mt-5">
-              <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#26181A] mb-2">
-                Select Preferred Length
-              </label>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#26181A]">
+                  Select Preferred Length
+                </label>
+                <span className="text-[11px] font-semibold text-[#8C6D3F] tabular-nums">
+                  Available: {Math.min(...product.availableLengths)}&quot;–{Math.max(...product.availableLengths)}&quot;
+                </span>
+              </div>
               <div className="flex flex-wrap gap-2">
                 {product.availableLengths.map((len) => (
                   <button

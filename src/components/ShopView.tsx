@@ -54,10 +54,9 @@ export const ShopView: React.FC<ShopViewProps> = ({
       }
       if (lengthFilter !== 'all') {
         const hasLen = product.availableLengths.some((len) => {
-          if (lengthFilter === 'short') return len <= 12;
-          if (lengthFilter === 'medium') return len >= 14 && len <= 18;
-          if (lengthFilter === 'long') return len >= 20 && len <= 24;
-          if (lengthFilter === 'extra-long') return len >= 26;
+          if (lengthFilter === 'short') return len >= 6 && len <= 12;
+          if (lengthFilter === 'long') return len >= 22 && len <= 26;
+          if (lengthFilter === 'extra-long') return len >= 28 && len <= 32;
           return true;
         });
         if (!hasLen) return false;
@@ -242,10 +241,9 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 className="w-full px-3 py-2 text-xs bg-[#FBF8F5] border border-[#B89352]/30 rounded-lg text-[#26181A] min-h-[40px]"
               >
                 <option value="all">All Lengths</option>
-                <option value="short">8&quot; – 12&quot; (Pixie &amp; Bob)</option>
-                <option value="medium">14&quot; – 18&quot; (Shoulder)</option>
-                <option value="long">20&quot; – 24&quot; (Long)</option>
-                <option value="extra-long">26&quot; – 30&quot; (Extra Long)</option>
+                <option value="short">6&quot; – 12&quot; (Short Cap Wigs)</option>
+                <option value="long">22&quot; – 26&quot; (Long)</option>
+                <option value="extra-long">28&quot; – 32&quot; (Extra Long)</option>
               </select>
             </div>
 

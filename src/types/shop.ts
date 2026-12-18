@@ -6,6 +6,8 @@ export type CollectionSlug =
   | 'pixie-curls'
   | 'bouncing-curls'
   | 'kinky-curly'
+  | 'burmese-curls'
+  | 'short-cap-wigs'
   | 'other-curly-styles'
   | 'other-hairstyles'
   | 'uncategorised';
@@ -44,7 +46,8 @@ export interface Product {
     | 'Glueless Lace Front'
     | 'HD 5x5 Closure'
     | '360 Full Lace'
-    | 'Ready-to-Wear Pixie';
+    | 'Ready-to-Wear Pixie'
+    | 'Short Cap Wig';
   occasions: (
     | 'Everyday Elegance'
     | 'Bridal & Gala'

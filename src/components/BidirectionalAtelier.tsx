@@ -33,6 +33,9 @@ const SHOWCASE_IDS = [
   'eth-kc-studio-01', // 4. Kinky Curly
   'eth-bc-studio-01', // 5. Bouncing Curls
   'eth-px-studio-01', // 6. Pixie Curls
+  'eth-omotola-01',   // 7. Omotola Wig
+  'eth-burmese-01',   // 8. Burmese Curls
+  'eth-sc-wavy-bob',  // 9. Short Cap Wigs
 ];
 
 interface CrownTheme {
@@ -41,7 +44,7 @@ interface CrownTheme {
   darkBg: string;
   glowColor: string;
   textureNote: string;
-  silhouetteType: 'straight' | 'deep-wave' | 'body-wave' | 'kinky' | 'bouncing' | 'pixie';
+  silhouetteType: 'straight' | 'deep-wave' | 'body-wave' | 'kinky' | 'bouncing' | 'pixie' | 'short-cap';
 }
 
 const CROWN_THEMES: Record<string, CrownTheme> = {
@@ -93,6 +96,30 @@ const CROWN_THEMES: Record<string, CrownTheme> = {
     textureNote: 'Feather-light contoured curls for effortless wear',
     silhouetteType: 'pixie',
   },
+  'eth-omotola-01': {
+    shortName: 'Omotola Wig',
+    ritualSubtitle: 'Ultra-Sleek Silky Straight Layers',
+    darkBg: '#180E11',
+    glowColor: 'rgba(212, 180, 117, 0.22)',
+    textureNote: 'Silky flat-laying strands with soft layered movement',
+    silhouetteType: 'straight',
+  },
+  'eth-burmese-01': {
+    shortName: 'Burmese Curls',
+    ritualSubtitle: 'Soft Bouncy Defined Coils',
+    darkBg: '#200F16',
+    glowColor: 'rgba(196, 152, 112, 0.20)',
+    textureNote: 'Voluminous springy coils with lasting natural sheen',
+    silhouetteType: 'bouncing',
+  },
+  'eth-sc-wavy-bob': {
+    shortName: 'Short Cap Wigs',
+    ritualSubtitle: 'Ready-to-Wear 6"–12" Styles',
+    darkBg: '#1A1314',
+    glowColor: 'rgba(212, 180, 117, 0.22)',
+    textureNote: 'Lightweight pre-styled cap — effortless put-on-and-go glam',
+    silhouetteType: 'short-cap',
+  },
 };
 
 const SHADE_SWATCHES: Record<string, string> = {
@@ -102,6 +129,7 @@ const SHADE_SWATCHES: Record<string, string> = {
   'Warm Espresso': '#472B21',
   'Soft Mocha': '#5F4133',
   'Warm Chestnut': '#6B422B',
+  'Honey Blonde': '#C79B59',
 };
 
 const CRAFT_CHAPTERS = [
@@ -495,7 +523,7 @@ export const BidirectionalAtelier: React.FC<BidirectionalAtelierProps> = ({
                     Step 2 · Signature Hair Shelf
                   </p>
                   <p className="font-serif text-lg sm:text-xl text-[#FBF8F5] leading-tight">
-                    Tap any wig 1–6 to scroll it into view
+                    Tap any wig 1–9 to scroll it into view
                   </p>
                 </div>
               </div>
@@ -545,7 +573,7 @@ export const BidirectionalAtelier: React.FC<BidirectionalAtelierProps> = ({
 
               <div
                 ref={shelfTrackRef}
-                className="relative flex items-end justify-start xl:justify-center gap-4 sm:gap-5 xl:gap-5 overflow-x-auto pt-5 pb-5 px-3 scroll-smooth"
+                className="relative flex items-end justify-start gap-4 sm:gap-5 overflow-x-auto pt-5 pb-5 px-4 scroll-smooth"
               >
                 {showcaseUnits.map((unit, idx) => {
                   const isActive = idx === activeIndex;
@@ -722,7 +750,7 @@ export const BidirectionalAtelier: React.FC<BidirectionalAtelierProps> = ({
       </section>
 
       {/* =====================================================================
-          ACT III: HORIZONTAL 1–6 SCROLLING WIG STAGE & CUSTOMISER
+          ACT III: HORIZONTAL 1–9 SCROLLING WIG STAGE & CUSTOMISER
       ===================================================================== */}
       <section
         id="couture-stage"
@@ -731,7 +759,7 @@ export const BidirectionalAtelier: React.FC<BidirectionalAtelierProps> = ({
         className="relative py-14 sm:py-20 bg-[#FBF8F5] border-b border-[#B89352]/20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Numbered 1–6 Style Switcher Bar */}
+          {/* Numbered 1–9 Style Switcher Bar */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-7 border-b border-[#B89352]/20">
             <div ref={tabBarRef} className="relative flex items-center gap-2 overflow-x-auto pb-1 scroll-smooth">
               <button
@@ -788,7 +816,7 @@ export const BidirectionalAtelier: React.FC<BidirectionalAtelierProps> = ({
 
           {/* 2-Column Customiser */}
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* LEFT 6 COLS: SILKY 1–6 HORIZONTAL PORTRAIT CAROUSEL */}
+            {/* LEFT 6 COLS: SILKY 1–9 HORIZONTAL PORTRAIT CAROUSEL */}
             <div className="lg:col-span-6 flex flex-col items-center">
               <div className="relative w-full max-w-[450px]">
                 <div className="relative rounded-2xl overflow-hidden bg-[#F4ECE6] border border-[#B89352]/30 shadow-[0_24px_54px_rgba(38,24,26,0.10)]">
